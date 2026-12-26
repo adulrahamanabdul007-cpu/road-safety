@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <title>Smart Vehicle Safety Architecture</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; background: #e2e8f0; }
+    .slide-container {
+      width: 1280px;
+      height: 720px;
+      margin: 0 auto;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-family: 'DM Sans', sans-serif;
+    }
+  </style>
+<style>.lms-source-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #e0e0e0;
+    color: #333;
+    border-radius: 10px;
+    padding: 4px 4px;
+    font-family: sans-serif;
+    font-size: 10px;
+    pointer-events: none;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+</style><style>.slide-container.slide-attributions .attribution-safe-zone {
+  width: 100%;
+  height: 100%;
+  padding: 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  overflow: hidden;
+}
+.slide-container.slide-attributions .attribution-safe-zone .slide-title {
+  text-align: left;
+}
+.slide-container.slide-attributions .attribution-safe-zone .content-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list__item {
+  align-items: center;
+  border-bottom: 1px solid #757575;
+  display: grid;
+  gap: 25px;
+  grid-template-columns: 90px 1fr;
+  padding: 15px 0;
+  margin: 0;
+  text-align: left;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list__item::before {
+  display: none;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list__item::after {
+  display: none;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list__item:last-child {
+  border-bottom: none;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution-list__item .attribution__thumbnail {
+  height: 50px;
+  width: 90px;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution__thumbnail .attribution__thumbnail__image {
+  border-radius: 8px;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution__details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution__details .attribution__raw-url {
+  color: inherit;
+  font-size: 13px;
+  margin: 0;
+  word-break: break-all;
+  text-align: left;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution__details .attribution__title {
+  color: inherit;
+  font-size: 16px;
+  margin: 0;
+  text-align: left;
+}
+.slide-container.slide-attributions .attribution-safe-zone .attribution__details .attribution__title > .attribution__link {
+  color: #4f46e5;
+  text-decoration: none;
+}
+</style><style>/* The container that fills available space and centers the slide. */
+#slideshow-holder {
+    flex-grow: 1;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* UI controls should not be text-selectable. */
+#nav-controls.select-none,
+#theme-toggle.select-none {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* The slide canvas, scaled via CSS zoom to fit available space. */
+#slideshow-wrapper {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+}
+
+/* Update slide container styles */
+.slide-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Make the active slide visible */
+.slide-container.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+</style><script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config = {
+  darkMode: 'class',
+  corePlugins: {
+    preflight: false,
+  },
+};
+</script></head>
+<body class="bg-white dark:bg-[#1f1f1f] flex flex-col h-screen transition-colors duration-300 gap-3">
+
+  <!-- Slide 1: Title Slide (Dark Ground) -->
+  
+
+  <!-- Slide 2: System Overview (3-Card Grid) -->
+  
+
+  <!-- Slide 3: Section Divider 1 -->
+  
+
+  <!-- Slide 4: Driver Behavior Sensors (Split Layout with Image) -->
+  
+
+  <!-- Slide 5: Driver Sensor Placement Matrix (Table) -->
+  
+
+  <!-- Slide 6: Section Divider 2 -->
+  
+
+  <!-- Slide 7: External & Cabin Guidance (Split Reversed) -->
+  
+
+  <!-- Slide 8: Section Divider 3 -->
+  
+
+  <!-- Slide 9: Emergency Hardware (3-Card Grid) -->
+  
+
+  <!-- Slide 10: Dual SOS Access (Split Layout) -->
+  
+
+  <!-- Slide 11: Emergency Response Flow (Timeline) -->
+  
+
+  <!-- Slide 12: Closing Slide (Dark Ground) -->
+  
+
+
+
+<div id="nav-controls" class="select-none flex-shrink-0 w-full flex items-center justify-between py-2 px-8">
+    <div class="inline-flex items-center h-9 bg-[#FAF9F9] dark:bg-gray-800 rounded-[48px] p-1 gap-3 overflow-hidden">
+        <button id="prev-slide" class="flex items-center justify-center h-8 w-8 text-black dark:text-gray-200 disabled:opacity-30 disabled:cursor-not-allowed border-none bg-transparent p-0 leading-[0] cursor-pointer transition-colors overflow-hidden">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <span id="slide-counter" data-format="compact" class="font-normal text-black dark:text-gray-200 tabular-nums select-none" style="font-size:15px;line-height:20px;"></span>
+        <button id="next-slide" class="flex items-center justify-center h-8 w-8 text-black dark:text-gray-200 disabled:opacity-30 disabled:cursor-not-allowed border-none bg-transparent p-0 leading-[0] cursor-pointer transition-colors overflow-hidden">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+    <button id="theme-toggle" class="select-none bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-2 rounded-full shadow-md text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 z-20 border-none leading-[0] cursor-pointer">
+        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z"></path></svg>
+    </button>
+</div>
+
+<div id="slideshow-holder"><div id="slideshow-wrapper"><div class="slide-container" id="slide1" style="width:1280px;height:720px;margin:0 auto;padding:64px 72px;box-sizing:border-box;overflow:hidden;background:#0f172a;display:flex;flex-direction:column;justify-content:center;">
+    <p contenteditable="true" style="font-size:15px;font-weight:700;color:#ea580c;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 18px 0;">
+      Embedded Automotive Safety System
+    </p>
+    <h1 contenteditable="true" style="font-size:58px;font-weight:700;color:#f8fafc;margin:0;line-height:1.12;max-width:780px;">
+      Smart Vehicle Safety &amp; Emergency Hub
+    </h1>
+    <p contenteditable="true" style="font-size:20px;color:#94a3b8;margin:24px 0 0 0;max-width:620px;line-height:1.45;">
+      Preventing rash driving, educating road users in real time, and enabling phone-less emergency response.
+    </p>
+    <div style="width:64px;height:4px;background:#ea580c;margin:36px 0 0 0;"></div>
+  </div><div class="slide-container" id="slide2" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 24px 0;line-height:1.2;">
+      Three Core Safety Pillars
+    </h2>
+    <div style="flex-grow:1;display:flex;align-items:center;justify-content:center;width:100%;">
+      <div style="display:flex;gap:28px;align-items:center;width:100%;">
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-gauge-high" style="font-size:32px;color:#ea580c;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">Driver Behavior</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Detects speeding, rash turns, drowsiness, and alcohol.</p>
+        </div>
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-road" style="font-size:32px;color:#0f766e;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">Road Rule Guidance</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Voice alerts for drivers and LED cues for public.</p>
+        </div>
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-phone-volume" style="font-size:32px;color:#dc2626;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">Phone-Less SOS</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Automatic crash alerts and external panic button.</p>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide3" style="width:1280px;height:720px;margin:0 auto;padding:64px 72px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;justify-content:center;">
+    <div style="width:48px;height:4px;background:#ea580c;margin:0 0 20px 0;"></div>
+    <p contenteditable="true" style="font-size:16px;font-weight:700;color:#ea580c;margin:0 0 12px 0;text-transform:uppercase;letter-spacing:1.2px;">Module 01</p>
+    <h2 contenteditable="true" style="font-size:46px;font-weight:700;color:#0f172a;margin:0;line-height:1.15;max-width:720px;">
+      Solving Overspeeding &amp; Rash Driving
+    </h2>
+    <p contenteditable="true" style="font-size:20px;color:#475569;margin:18px 0 0 0;max-width:600px;">
+      In-cabin sensors continuously track vehicle dynamics and driver readiness.
+    </p>
+  </div><div class="slide-container" id="slide4" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 28px 0;line-height:1.2;">
+      Cabin &amp; Motion Sensor Placement
+    </h2>
+    <div style="flex-grow:1;display:flex;gap:48px;align-items:center;">
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:24px;">
+        <div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px 0;">IMU Sensor (MPU6050)</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Mounted flat under center console for pitch, roll, and yaw.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px 0;">Hall Effect / OBD-II Interface</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Reads real-time wheel speed and RPM under dashboard.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px 0;">IR Eye-Blink Camera</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Angled on steering column to detect drowsiness.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 6px 0;">Alcohol Gas Sensor (MQ-3)</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Integrated in steering wheel hub near breathing zone.</p>
+        </div>
+      </div>
+      <div style="flex:1 1 0;height:460px;border-radius:12px;overflow:hidden;">
+        <img src="https://cdn.dlron.us/static/dealer-17473/6030b028_2025-Lexus-RX-MoreDesign-Desktop-Illumination-1440x950-LEX-RXG-MY23-0056.jpg" alt="Modern car interior dashboard and steering wheel" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide5" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 28px 0;line-height:1.2;">
+      Driver Monitoring Matrix
+    </h2>
+    <div style="flex-grow:1;display:flex;align-items:center;width:100%;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+        <thead>
+          <tr style="background:#0f172a;color:#f8fafc;">
+            <th contenteditable="true" style="text-align:left;padding:18px 24px;font-size:18px;font-weight:700;">Sensor</th>
+            <th contenteditable="true" style="text-align:left;padding:18px 24px;font-size:18px;font-weight:700;">Placement</th>
+            <th contenteditable="true" style="text-align:left;padding:18px 24px;font-size:18px;font-weight:700;">Core Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#0f172a;font-weight:500;">MPU6050 IMU</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Center console floor</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Harsh braking, sharp turns, rollover</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#0f172a;font-weight:500;">Hall Effect / OBD-II</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Wheel axle / OBD port</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Instant overspeeding and RPM alerts</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#0f172a;font-weight:500;">IR Eye-Blink Camera</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Dashboard / steering column</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Tracks yawning and eye closure</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#0f172a;font-weight:500;">MQ-3 Alcohol Sensor</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Steering hub / A-pillar</td>
+            <td contenteditable="true" style="padding:18px 24px;font-size:18px;color:#475569;">Detects breath alcohol before ignition</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div><div class="slide-container" id="slide6" style="width:1280px;height:720px;margin:0 auto;padding:64px 72px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;justify-content:center;">
+    <div style="width:48px;height:4px;background:#0f766e;margin:0 0 20px 0;"></div>
+    <p contenteditable="true" style="font-size:16px;font-weight:700;color:#0f766e;margin:0 0 12px 0;text-transform:uppercase;letter-spacing:1.2px;">Module 02</p>
+    <h2 contenteditable="true" style="font-size:46px;font-weight:700;color:#0f172a;margin:0;line-height:1.15;max-width:740px;">
+      Road Rule Guidance &amp; Public Awareness
+    </h2>
+    <p contenteditable="true" style="font-size:20px;color:#475569;margin:18px 0 0 0;max-width:600px;">
+      Helping unaware drivers, passengers, and pedestrians follow traffic laws safely.
+    </p>
+  </div><div class="slide-container" id="slide7" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 28px 0;line-height:1.2;">
+      AI Vision &amp; Public Alert System
+    </h2>
+    <div style="flex-grow:1;display:flex;gap:48px;align-items:center;">
+      <div style="flex:1 1 0;height:460px;border-radius:12px;overflow:hidden;">
+        <img src="https://cdn.aarp.net/content/dam/aarp/home-and-family/family-and-friends/2017/08/1140-back-school-kids-crossing-car.jpg" alt="Road safety traffic sign school zone windshield view" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+      </div>
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:28px;">
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Front-Facing AI Camera</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Mounted behind rearview mirror to read road signs and lanes.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Local Language Voice Speaker</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Announces school zones and stop lines for non-reading drivers.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Ultrasonic &amp; LiDAR Sensors</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Bumpers and mirrors detect tailgating and crossing pedestrians.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Rear LED Strip &amp; Speaker</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Displays public warnings like “KEEP DISTANCE” to riders behind.</p>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide8" style="width:1280px;height:720px;margin:0 auto;padding:64px 72px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;justify-content:center;">
+    <div style="width:48px;height:4px;background:#dc2626;margin:0 0 20px 0;"></div>
+    <p contenteditable="true" style="font-size:16px;font-weight:700;color:#dc2626;margin:0 0 12px 0;text-transform:uppercase;letter-spacing:1.2px;">Module 03</p>
+    <h2 contenteditable="true" style="font-size:46px;font-weight:700;color:#0f172a;margin:0;line-height:1.15;max-width:740px;">
+      Phone-Less Emergency Contact System
+    </h2>
+    <p contenteditable="true" style="font-size:20px;color:#475569;margin:18px 0 0 0;max-width:600px;">
+      Transforming the vehicle itself into an autonomous communication hub.
+    </p>
+  </div><div class="slide-container" id="slide9" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 24px 0;line-height:1.2;">
+      Autonomous Crash &amp; SOS Hardware
+    </h2>
+    <div style="flex-grow:1;display:flex;align-items:center;justify-content:center;width:100%;">
+      <div style="display:flex;gap:28px;align-items:center;width:100%;">
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-car-burst" style="font-size:32px;color:#dc2626;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">SW-420 &amp; Airbag Trigger</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Mounted on bumper beams for instant impact detection.</p>
+        </div>
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-satellite-dish" style="font-size:32px;color:#0f766e;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">GPS + GSM/4G Module</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Dashboard top placement ensures clear emergency signals.</p>
+        </div>
+        <div style="background:#ffffff;border-radius:12px;padding:36px 28px;flex:1 1 0;border:1px solid #e2e8f0;">
+          <i class="fa-solid fa-circle-exclamation" style="font-size:32px;color:#ea580c;margin:0 0 18px 0;"></i>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 10px 0;">Dual SOS Panic Buttons</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Two-way mic and speaker for cabin and bystanders.</p>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide10" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 28px 0;line-height:1.2;">
+      Internal &amp; External SOS Placement
+    </h2>
+    <div style="flex-grow:1;display:flex;gap:48px;align-items:center;">
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:32px;">
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">1. Internal Roof Console</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Accessible to both driver and passengers during emergencies.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">2. External B-Pillar / Rear Fender</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Recessed, illuminated waterproof button for bystanders without phones.</p>
+        </div>
+        <div>
+          <h3 contenteditable="true" style="font-size:22px;font-weight:700;color:#dc2626;margin:0 0 8px 0;">Direct 112 / 108 Dispatch</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Automatically sends exact Google Maps coordinates via SMS and voice.</p>
+        </div>
+      </div>
+      <div style="flex:1 1 0;height:440px;border-radius:12px;overflow:hidden;">
+        <img src="https://www.volvocars.com/media/support-content/imgb7ab9137e90e06db0a504c081c7e483f_1_--_--_PNG.png" alt="Car emergency SOS button on overhead roof console" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide11" style="width:1280px;height:720px;margin:0 auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;background:#f8fafc;display:flex;flex-direction:column;">
+    <h2 contenteditable="true" style="font-size:34px;font-weight:700;color:#0f172a;margin:0 0 24px 0;line-height:1.2;">
+      End-to-End Emergency Workflow
+    </h2>
+    <div style="flex-grow:1;display:flex;align-items:center;justify-content:center;width:100%;">
+      <div style="display:flex;gap:24px;width:100%;align-items:flex-start;">
+        <div style="flex:1 1 0;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#0f172a;color:#ffffff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 18px 0;">1</div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Event Trigger</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Impact sensor, airbag, or SOS button press.</p>
+        </div>
+        <div style="flex:1 1 0;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#ea580c;color:#ffffff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 18px 0;">2</div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">GPS Lock</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Module fetches exact Google Maps coordinates.</p>
+        </div>
+        <div style="flex:1 1 0;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#0f766e;color:#ffffff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 18px 0;">3</div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Instant Alert</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">SMS and call sent to 112/108 and family.</p>
+        </div>
+        <div style="flex:1 1 0;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 18px 0;">4</div>
+          <h3 contenteditable="true" style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">Live Voice</h3>
+          <p contenteditable="true" style="font-size:18px;color:#475569;margin:0;">Two-way audio links caller to operator.</p>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide12" style="width:1280px;height:720px;margin:0 auto;padding:64px;box-sizing:border-box;overflow:hidden;background:#0f172a;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+    <div style="width:56px;height:4px;background:#ea580c;margin:0 0 28px 0;"></div>
+    <h2 contenteditable="true" style="font-size:48px;font-weight:700;color:#f8fafc;margin:0 0 16px 0;">
+      Thank You
+    </h2>
+    <p contenteditable="true" style="font-size:22px;color:#94a3b8;margin:0;max-width:560px;">
+      Questions &amp; Demo Walkthrough
+    </p>
+  </div><div class="slide-container slide-attributions" id="slide-attributions-1"><div class="attribution-safe-zone"><h2 class="slide-title">Image Sources</h2><div class="content-area"><ul class="attribution-list"><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ5IA0Vq6zjp9VUYbi_yoSZFNQ01Uqe1rc9NDVU0ebK6SnngTK0O-HhKNbueqIb" alt="Thumbnail for www.longolexus.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://cdn.dlron.us/static/dealer-17473/6030b028_2025-Lexus-RX-MoreDesign-Desktop-Illumination-1440x950-LEX-RXG-MY23-0056.jpg</p><p class="attribution__title">Source: <a href="https://www.longolexus.com/blog/2025-lexus-rx-interior-unveil-new-luxury-features" target="_blank" class="attribution__link">www.longolexus.com</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSgzo1VULb-P4zETMiIHq5WWNAxr8_pBIKHK8OGJje_Z2Z7UGxTDjKKaBOsVfwr" alt="Thumbnail for www.aarp.org"></div><div class="attribution__details"><p class="attribution__raw-url">https://cdn.aarp.net/content/dam/aarp/home-and-family/family-and-friends/2017/08/1140-back-school-kids-crossing-car.jpg</p><p class="attribution__title">Source: <a href="https://www.aarp.org/auto/driver-safety/school-zone-driver-safety-tips/" target="_blank" class="attribution__link">www.aarp.org</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQqadlHRtAtooa7TlencRcMzFvg4hy091RLf4J7PWICJsSUvatBCzH2ifsJv5N4" alt="Thumbnail for www.volvocars.com"></div><div class="attribution__details"><p class="attribution__raw-url">https://www.volvocars.com/media/support-content/imgb7ab9137e90e06db0a504c081c7e483f_1_--_--_PNG.png</p><p class="attribution__title">Source: <a href="https://www.volvocars.com/us/support/car/ex60/article/14310ea8541dbcc5c0a8b0c161f4e84f-404cfe0ed4209b88c0a8cc3759a73e0d-6583815ab6bfeff3c0a8b097025fc8da/" target="_blank" class="attribution__link">www.volvocars.com</a></p></div></li></ul></div></div></div></div></div><script>/**
+ * Fetches an image blob using a method that attempts to bypass CORS issues
+ * by adding 'alr=yes' to the URL and following redirects.
+ * @param {string} urlString
+ * @return {!Promise<!Blob>}
+ */
+async function fetchFifeImageBlobUsingAlr(urlString) {
+  if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+    throw new Error('Input URL is already a blob or data URL.');
+  }
+  let url = new URL(urlString, window.location.href);
+  url.searchParams.set('alr', 'yes');
+  for (let i = 0; i < 5; i++) {
+    const response = await fetch(url.toString(), {credentials: 'include'});
+    if (!response.ok) {
+      throw new Error(`Fetch received not OK response: ${response.status}`);
+    }
+    if (!response.headers.get('content-type')?.startsWith('text/plain')) {
+      const blob = await response.blob();
+      if (blob.size > 0 && blob.type.startsWith('image/')) {
+        return blob;
+      }
+      throw new Error('Fetched blob is not a valid image.');
+    }
+    url = new URL(await response.text());
+  }
+  throw new Error('Exceeded maximum number of redirects.');
+}
+
+/**
+ * Updates image sources using ALR.
+ * @return {!Promise<void>}
+ */
+async function updateImageSourcesUsingAlr() {
+  // Use Promise.all to handle all updates concurrently for better performance.
+  await Promise.all(
+      Array.from(document.querySelectorAll('img'), async (img) => {
+        // Only proceed if the img tag has a valid 'src' attribute with a
+        // googleusercontent URL.
+        if (img.src && img.src.includes('googleusercontent')) {
+          try {
+            const blob = await fetchFifeImageBlobUsingAlr(img.src);
+            // Create a new URL from the Blob and set it as the image's source.
+            img.src = URL.createObjectURL(blob);
+          } catch (error) {
+            // Do nothing.
+          }
+        }
+      }));
+}
+
+/**
+ * Updates background images using ALR.
+ * @return {!Promise<void>}
+ */
+async function updateBackgroundImagesUsingAlr() {
+  // Find all elements with a googleusercontent background image.
+  const elementsToProcess =
+      document.querySelectorAll('[style*="googleusercontent"]');
+  const urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+
+  await Promise.all(Array.from(elementsToProcess, async (element) => {
+    const backgroundImage = element.style.backgroundImage;
+    const match = backgroundImage.match(urlRegex);
+
+    if (match && match[2]) {
+      const originalUrl = match[2];
+      try {
+        const blob = await fetchFifeImageBlobUsingAlr(originalUrl);
+        const blobUrl = URL.createObjectURL(blob);
+
+        // Directly update the element's style property.
+        element.style.backgroundImage =
+            backgroundImage.replace(originalUrl, blobUrl);
+      } catch (error) {
+        // Do nothing.
+      }
+    }
+  }));
+}
+
+// --- SLIDESHOW LOGIC ---
+/**
+ * Initializes the slideshow UI logic.
+ */
+function initializeSlideshowUi() {
+  const slides = document.querySelectorAll('.slide-container');
+  const prevButton = document.getElementById('prev-slide');
+  const nextButton = document.getElementById('next-slide');
+  const slideCounter = document.getElementById('slide-counter');
+  let currentSlide = 0;
+
+  function updateUi() {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === currentSlide);
+    });
+    prevButton.disabled = currentSlide === 0;
+    nextButton.disabled = currentSlide === slides.length - 1;
+    slideCounter.textContent = slideCounter.dataset.format === 'compact'
+        ? `${currentSlide + 1} of ${slides.length}`
+        : `Slide ${currentSlide + 1} of ${slides.length}`;
+  }
+
+  function showNextSlide() {
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      updateUi();
+    }
+  }
+
+  function showPrevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateUi();
+    }
+  }
+
+  nextButton.addEventListener('click', showNextSlide);
+  prevButton.addEventListener('click', showPrevSlide);
+  document.addEventListener('keydown', (e) => {
+    // Don't intercept arrow keys when the user is editing text.
+    const el = e.target;
+    if (el.isContentEditable || el.tagName === 'INPUT' ||
+        el.tagName === 'TEXTAREA') {
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      showNextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      showPrevSlide();
+    }
+  });
+
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const darkIcon = document.getElementById('theme-toggle-dark-icon');
+  const lightIcon = document.getElementById('theme-toggle-light-icon');
+  const htmlEl = document.documentElement;
+
+  function setTheme(isDark) {
+    htmlEl.classList.toggle('dark', isDark);
+    darkIcon.classList.toggle('hidden', isDark);
+    lightIcon.classList.toggle('hidden', !isDark);
+    localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+  }
+  const isDarkMode = localStorage.getItem('color-theme') === 'dark' ||
+      (!('color-theme' in localStorage) &&
+       window.matchMedia('(prefers-color-scheme: dark)').matches);
+  setTheme(isDarkMode);
+  themeToggleBtn.addEventListener(
+      'click', () => setTheme(!htmlEl.classList.contains('dark')));
+
+  function updateScale() {
+    const baseWidth = 1280;
+    const baseHeight = 720;
+    const slideshowWrapper = document.getElementById('slideshow-wrapper');
+    const slideshowHolder = document.getElementById('slideshow-holder');
+
+    // Subtract padding to get the actual content area dimensions.
+    const holderStyle = getComputedStyle(slideshowHolder);
+    const paddingX = parseFloat(holderStyle.paddingLeft) +
+        parseFloat(holderStyle.paddingRight);
+    const paddingY = parseFloat(holderStyle.paddingTop) +
+        parseFloat(holderStyle.paddingBottom);
+    const availableWidth = slideshowHolder.clientWidth - paddingX;
+    const availableHeight = slideshowHolder.clientHeight - paddingY;
+
+    // Calculate the scale ratio based on both width and height.
+    const scaleX = availableWidth / baseWidth;
+    const scaleY = availableHeight / baseHeight;
+
+    // Use the smaller of the two ratios to ensure it fits.
+    const finalScale = Math.min(scaleX, scaleY);
+
+    // CSS zoom scales both visual appearance and layout box size,
+    // unlike transform:scale() which only affects visual rendering.
+    slideshowWrapper.style.zoom = finalScale;
+  }
+
+  updateUi();
+  updateScale();
+  window.addEventListener('resize', updateScale);
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  await Promise.all(
+      [updateImageSourcesUsingAlr(), updateBackgroundImagesUsingAlr()]);
+  initializeSlideshowUi();
+});
+</script></body></html>
